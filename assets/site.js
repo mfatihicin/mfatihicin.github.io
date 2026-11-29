@@ -328,3 +328,42 @@ if ("serviceWorker" in navigator && location.protocol === "https:" && window.top
   list = [{ u: here, t }].concat(list.filter((x) => x && x.u !== here)).slice(0, 6);
   try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
 })();
+/* Araçlar v2: sonuç paneli, dokununca kopyalama, tutar ipucu, kaydırılabilir tablolar */
+(function () {
+  const tools = document.querySelectorAll(".tool"); if (!tools.length) return;
+  const en = document.documentElement.lang === "en";
+  const NUM = /^[\s₺$€£%+\-−~≈]*\d[\d\s.,:]*\s*(₺|TL|%|gün|ay|yıl|saat|days?|months?|years?|hours?|kg|cm|m²)?[\s\S]{0,24}$/i;
+  function mark(kv) {
+    const dds = [...kv.querySelectorAll("dd")]; if (dds.length < 2) return;
+    const filled = dds.filter((d) => d.textContent.trim());
+    if (!filled.length) return;
+    const numeric = filled.filter((d) => d.textContent.trim().length <= 40 && NUM.test(d.textContent.trim())).length;
+    if (numeric / filled.length < 0.6) return;
+    kv.classList.add("res");
+    dds.forEach((d) => { if (/font-weight:\s*700/.test(d.getAttribute("style") || "")) d.classList.add("main"); d.title = en ? "Click to copy" : "Kopyalamak için dokun"; });
+    if (!kv.nextElementSibling || !kv.nextElementSibling.classList.contains("res-actions")) {
+      const bar = document.createElement("div"); bar.className = "res-actions";
+      const b = document.createElement("button"); b.type = "button"; b.textContent = en ? "Copy result" : "Sonucu kopyala";
+      b.addEventListener("click", () => {
+        const rows = [...kv.querySelectorAll("dt")].map((dt) => dt.textContent.trim() + ": " + (dt.nextElementSibling ? dt.nextElementSibling.textContent.trim() : ""));
+        window.copyText && copyText(rows.join("\n") + "\n" + location.origin + location.pathname);
+      });
+      bar.appendChild(b); kv.after(bar);
+    }
+  }
+  let timer = 0;
+  const scan = () => document.querySelectorAll(".tool dl.kv:not(.res)").forEach(mark);
+  tools.forEach((t) => {
+    new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(scan, 80); }).observe(t, { childList: true, subtree: true, characterData: true });
+    t.addEventListener("click", (e) => { const d = e.target.closest(".kv.res dd"); if (d && d.textContent.trim() && window.copyText) copyText(d.textContent.trim()); });
+    t.querySelectorAll("table").forEach((tb) => { if (tb.parentElement.classList.contains("tbl-scroll")) return; const w = document.createElement("div"); w.className = "tbl-scroll"; tb.before(w); w.appendChild(tb); });
+    t.querySelectorAll('input[type="number"]').forEach((inp) => {
+      const lab = inp.id && t.querySelector('label[for="' + inp.id + '"]');
+      if (!lab || !/₺|\bTL\b/.test(lab.textContent)) return;
+      const hint = document.createElement("div"); hint.className = "money-hint"; inp.after(hint);
+      const upd = () => { const v = +inp.value; hint.textContent = isFinite(v) && Math.abs(v) >= 1000 ? v.toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " ₺" : ""; };
+      inp.addEventListener("input", upd); upd();
+    });
+  });
+  setTimeout(scan, 150);
+})();
