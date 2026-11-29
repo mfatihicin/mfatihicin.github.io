@@ -519,3 +519,8 @@ main > section:not(.home-hero) h1{font-size:clamp(30px,4vw,46px)}
 @media (max-width:640px){.hero-photo{width:88px;height:88px}.cv-photo{width:96px;height:96px}}
 @media print{.cv-photo{box-shadow:none}}
 .home-hero h1 .handle{display:block;font:500 max(15px,.28em) var(--mono);color:var(--muted);letter-spacing:0;margin-top:.35em}
+.recent{margin:22px 0 0}
+.recent h2{display:flex;align-items:center;gap:12px;margin:0;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
+.recent .chips{margin-top:10px}
+.recent-clear{font:inherit;font-size:13px;font-weight:500;color:var(--muted);background:none;border:0;padding:2px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.recent-clear:hover{color:var(--text)}

@@ -303,3 +303,28 @@ if ("serviceWorker" in navigator && location.protocol === "https:" && window.top
       if (n >= 100) { el.textContent = el.dataset.tpl.replace("{n}", n.toLocaleString(document.documentElement.lang === "en" ? "en-US" : "tr-TR")); el.hidden = false; }
     }).catch(() => {});
 })();
+/* Son kullandıkların: yalnızca bu tarayıcıda tutulan kısa liste (en çok 6 kayıt) */
+(function () {
+  const KEY = "mfi:recent", en = document.documentElement.lang === "en";
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { list = []; }
+  if (!Array.isArray(list)) list = [];
+  const here = location.pathname.replace(/\.html$/, "");
+  const box = document.getElementById("recent");
+  if (box) {
+    const mine = list.filter((x) => x && typeof x.u === "string" && typeof x.t === "string" && x.u.startsWith("/") && (x.u.startsWith("/en/") === en)).slice(0, 6);
+    if (mine.length) {
+      const wrap = document.createElement("div"); wrap.className = "chips";
+      mine.forEach((x) => { const a = document.createElement("a"); a.href = x.u; a.textContent = x.t; wrap.appendChild(a); });
+      const h = document.createElement("h2"); h.textContent = en ? "Recently used" : "Son kullandıkların";
+      const clr = document.createElement("button"); clr.type = "button"; clr.className = "recent-clear"; clr.textContent = en ? "Clear" : "Temizle";
+      clr.addEventListener("click", () => { try { localStorage.removeItem(KEY); } catch (e) {} box.hidden = true; });
+      h.appendChild(clr); box.append(h, wrap); box.hidden = false;
+    }
+  }
+  const m = document.querySelector("[data-tool-id]"), h1 = document.querySelector("h1");
+  if (!m || !h1) return;
+  const t = h1.textContent.trim().slice(0, 60);
+  list = [{ u: here, t }].concat(list.filter((x) => x && x.u !== here)).slice(0, 6);
+  try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+})();
