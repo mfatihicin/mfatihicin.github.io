@@ -56,7 +56,8 @@ var _c=null;try{_c=localStorage.getItem("consent")}catch(e){}if(_c==="granted")l
 <h1>📑 Kıdem ve İhbar Tazminatı Hesaplama</h1><p class="lead">İşe giriş ve çıkış tarihini, giydirilmiş brüt ücretini gir. Kıdem tazminatı, ihbar süresi ve ihbar tazminatı yaklaşık olarak hesaplansın.</p>
 <div class="tool"><div class="inline"><div><label for="s">İşe giriş tarihi</label><input type="text" id="s" placeholder="GG.AA.YYYY" value="01.03.2019"></div><div><label for="e">İşten çıkış tarihi</label><input type="text" id="e" placeholder="GG.AA.YYYY"></div></div>
 <div class="inline"><div><label for="w">Giydirilmiş brüt aylık ücret (₺)</label><input type="number" id="w" value="60000" min="0"></div><div><label for="cap">Kıdem tavanı (₺)</label><input type="number" id="cap" step="0.01"></div><div><label for="tr">İhbar için gelir vergisi oranı</label><select id="tr"><option value=".15">%15</option><option value=".20" selected>%20</option><option value=".27">%27</option><option value=".35">%35</option><option value=".40">%40</option></select></div></div>
-<dl class="kv" style="margin-top:18px;font-size:17px"><dt>Çalışma süresi</dt><dd id="dur"></dd><dt>Kıdem tazminatı (brüt)</dt><dd id="kb"></dd><dt>Damga vergisi</dt><dd id="kd"></dd><dt>Kıdem tazminatı (net)</dt><dd id="kn" style="color:var(--accent);font-weight:700"></dd><dt>İhbar süresi</dt><dd id="is"></dd><dt>İhbar tazminatı (brüt)</dt><dd id="ib"></dd><dt>İhbar tazminatı (net, yaklaşık)</dt><dd id="in"></dd></dl></div>
+<dl class="kv" style="margin-top:18px;font-size:17px"><dt>Çalışma süresi</dt><dd id="dur"></dd><dt>Kıdem tazminatı (brüt)</dt><dd id="kb"></dd><dt>Damga vergisi</dt><dd id="kd"></dd><dt>Kıdem tazminatı (net)</dt><dd id="kn" style="color:var(--accent);font-weight:700"></dd><dt>İhbar süresi</dt><dd id="is"></dd><dt>İhbar tazminatı (brüt)</dt><dd id="ib"></dd><dt>İhbar tazminatı (net, yaklaşık)</dt><dd id="in"></dd></dl>
+<p class="note" id="capn" hidden>Çıkış tarihin 2027'de. Ocak–Haziran 2027 kıdem tazminatı tavanı henüz açıklanmadı; hesapta Temmuz–Aralık 2026 tavanı (73.729,87 ₺) kullanıldı. Yeni tavan açıklanınca araç güncellenecek; tavanı biliyorsan yukarıdaki alana kendin yazabilirsin.</p></div>
 <p class="byline">Hazırlayan: <a href="/ozgecmis">Mehmet Fatih İçin</a>, yazılım ve veritabanı uzmanı. Vergi ve yasal parametreler Kasım 2026 itibarıyla günceldir; yeni yıl parametreleri açıklandığında güncellenir.</p>
 <i hidden data-tool-id="kidem-tazminati-hesaplama"></i>
 <section class="nextstep" aria-label="Sıradaki adım"><h2>Sıradaki adım</h2><div class="tgrid"><a class="tcard" href="/araclar/maas-hesaplama.html"><span class="tico" aria-hidden="true">💼</span><span class="tx"><b>Net Brüt Maaş Hesaplama</b><small>Yeni işteki net maaşını hesapla</small></span></a><a class="tcard" href="/araclar/is-gunu-hesaplama.html"><span class="tico" aria-hidden="true">🗓️</span><span class="tx"><b>İş Günü Hesaplama</b><small>İhbar süresindeki iş günlerini say</small></span></a></div></section>
@@ -83,11 +84,14 @@ function capFor(d){if(!d)return 73729.87;if(d>=new Date(2026,6,1))return 73729.8
 let userCap=false;$('cap').oninput=()=>{userCap=true;calc()};
 function calc(){const s=pd($('s').value),e=pd($('e').value),w=+$('w').value||0;if(!s||!e||e<=s){$('dur').textContent='Tarihleri GG.AA.YYYY biçiminde gir';return}
  if(!userCap){const c=capFor(e);$('cap').value=c||'';$('cap').placeholder=c?'':'Bu dönemin tavanını gir'}
- const cap=+$('cap').value||Infinity;const days=Math.round((e-s)/864e5)+1;const y=Math.floor(days/365),rem=days%365;
- $('dur').textContent=`${y} yıl ${Math.floor(rem/30)} ay ${rem%30} gün (${days} gün)`;
- const base=Math.min(w,cap);const kb=days>=365?base*days/365:0;const kd=kb*.00759;
- $('kb').textContent=days>=365?f(kb):'Hak kazanılmadı (1 yıldan az)';$('kd').textContent=f(kd);$('kn').textContent=f(kb-kd);
- const mo=days/30.42;const wk=mo<6?2:mo<18?4:mo<36?6:8;$('is').textContent=wk+' hafta ('+wk*7+' gün)';
+ const cap=+$('cap').value||Infinity;const days=Math.round((e-s)/864e5)+1;
+ const e1=new Date(e.getFullYear(),e.getMonth(),e.getDate()+1);let Y=e1.getFullYear()-s.getFullYear(),M=e1.getMonth()-s.getMonth(),D=e1.getDate()-s.getDate();
+ if(D<0){M--;D+=new Date(e1.getFullYear(),e1.getMonth(),0).getDate()}if(M<0){Y--;M+=12}
+ $('dur').textContent=`${Y} yıl ${M} ay ${D} gün (${days.toLocaleString('tr-TR')} gün)`;
+ const base=Math.min(w,cap);const kb=Y>=1?base*(Y+M/12+D/365):0;const kd=kb*.00759;
+ $('kb').textContent=Y>=1?f(kb):'Hak kazanılmadı (1 yıldan az)';$('kd').textContent=f(kd);$('kn').textContent=f(kb-kd);
+ const mo=Y*12+M+D/30;const wk=mo<6?2:mo<18?4:mo<36?6:8;$('is').textContent=wk+' hafta ('+wk*7+' gün)';
+ $('capn').hidden=userCap||e<new Date(2027,0,1);
  const ib=w/30*wk*7;$('ib').textContent=f(ib);$('in').textContent=f(ib-ib*+$('tr').value-ib*.00759)}
 ['s','e','w','tr'].forEach(i=>$(i).oninput=calc);calc();
 });</script>
