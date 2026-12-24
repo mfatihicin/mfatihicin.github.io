@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-<url><loc>https://mfatihicin.com/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://mfatihicin.com/assets/img/mehmet-fatih-icin.jpg</image:loc></image:image></url>
+<url><loc>https://mfatihicin.com/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://mfatihicin.com/assets/img/mehmet-fatih-icin.jpg</image:loc></image:image></url>
 <url><loc>https://mfatihicin.com/apps/</loc><lastmod>2026-11-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
 <url><loc>https://mfatihicin.com/apps/streakflow/</loc><lastmod>2026-11-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-<url><loc>https://mfatihicin.com/apps/parakit/</loc><lastmod>2026-11-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+<url><loc>https://mfatihicin.com/apps/parakit/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
 <url><loc>https://mfatihicin.com/apps/parakit/faq</loc><lastmod>2026-11-08</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
 <url><loc>https://mfatihicin.com/apps/liarloop/</loc><lastmod>2026-11-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
 <url><loc>https://mfatihicin.com/apps/keephold/</loc><lastmod>2026-11-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
@@ -28,22 +28,22 @@
 <url><loc>https://mfatihicin.com/projeler/tarihi-eser-takip</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mfatihicin.com/projeler/</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
 <url><loc>https://mfatihicin.com/ozgecmis</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://mfatihicin.com/assets/img/mehmet-fatih-icin.jpg</image:loc></image:image></url>
-<url><loc>https://mfatihicin.com/araclar/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+<url><loc>https://mfatihicin.com/araclar/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
 <url><loc>https://mfatihicin.com/araclar/site-guvenli-mi.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mfatihicin.com/araclar/dns-sorgulama.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://mfatihicin.com/araclar/iban-dogrulama.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://mfatihicin.com/araclar/iban-dogrulama.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mfatihicin.com/araclar/tc-kimlik-dogrulama.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://mfatihicin.com/araclar/kdv-hesaplama.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://mfatihicin.com/araclar/kredi-hesaplama.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://mfatihicin.com/araclar/kdv-hesaplama.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://mfatihicin.com/araclar/kredi-hesaplama.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mfatihicin.com/araclar/internet-altyapi-sorgulama.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://mfatihicin.com/araclar/maas-hesaplama.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://mfatihicin.com/araclar/kidem-tazminati-hesaplama.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://mfatihicin.com/araclar/maas-hesaplama.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://mfatihicin.com/araclar/kidem-tazminati-hesaplama.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mfatihicin.com/araclar/yas-hesaplama.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mfatihicin.com/araclar/is-gunu-hesaplama.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mfatihicin.com/araclar/doviz-altin-cevirici.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://mfatihicin.com/araclar/fazla-mesai-hesaplama.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://mfatihicin.com/araclar/fazla-mesai-hesaplama.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mfatihicin.com/araclar/yillik-izin-hesaplama.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://mfatihicin.com/araclar/kira-artis-orani-hesaplama.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://mfatihicin.com/araclar/kira-artis-orani-hesaplama.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mfatihicin.com/hizmetler.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.9</priority><image:image><image:loc>https://mfatihicin.com/assets/img/mehmet-fatih-icin.jpg</image:loc></image:image></url>
 <url><loc>https://mfatihicin.com/blog/</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mfatihicin.com/blog/dis-servis-entegrasyonunda-golge-kip.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
